@@ -18,6 +18,8 @@ The file contains version 2026.3 with the instructions at the top. Nothing is in
 
 If the assistant does not pick up the instructions, start with: *Follow the instructions at the top of the attached file.*
 
+<a id="getting-started"></a>
+
 ## Install it
 
 Installing means you do not have to attach the file each time, and you get all versions at once.
