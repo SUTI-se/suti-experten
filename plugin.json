@@ -2,25 +2,25 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "suti-experten",
   "version": "2026.3.0",
-  "description": "Rådgivare för implementation av SUTI-standarden för anropsstyrd trafik. Svarar utifrån den senaste versionen och kan på begäran svara utifrån en äldre.",
+  "description": "Advisor for implementing the SUTI standard for demand responsive transport. Answers from the latest version and, on request, from an older one.",
   "homepage": "https://suti.se",
   "repository": "https://github.com/SUTI-se/suti-experten",
   "keywords": [
     "SUTI",
-    "anropsstyrd trafik",
     "demand responsive transport",
-    "DRT"
+    "DRT",
+    "anropsstyrd trafik"
   ],
   "extensions": {
     "com.openai.interface": {
       "displayName": "SUTI-experten",
       "developerName": "SUTI",
-      "shortDescription": "Stöd för SUTI-standarden",
-      "longDescription": "En experimentell rådgivare som stöd vid implementation av SUTI-standarden (Standardized Utilization of Transport Information) för informationsutbyte i anropsstyrd trafik. Svarar utifrån standardens egna dokument, XML-schemat, JSON Schema och uppräkningsvärdena. Förvald version är den senaste; säg till om svaren ska utgå från en äldre version. Se suti.se för mer information.",
+      "shortDescription": "Support for the SUTI standard",
+      "longDescription": "An experimental advisor that supports implementation of the SUTI standard (Standardized Utilization of Transport Information) for information exchange in demand responsive transport. Answers from the standard's own documents, the XML schema, the JSON Schema and the enumerations. The default version is the latest; say so if the answers should be based on an older version. Every answer states which version it refers to. See suti.se for more information.",
       "defaultPrompt": [
-        "Jag vill få en snabb introduktion till SUTI-standarden.",
-        "Jag ska utveckla en SUTI-länk, hur börjar jag?",
-        "Hjälp mig att skapa en Self Declaration."
+        "Give me a quick introduction to the SUTI standard.",
+        "I am going to develop a SUTI link, how do I start?",
+        "Help me create a Self Declaration."
       ]
     }
   }

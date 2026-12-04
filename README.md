@@ -1,26 +1,24 @@
 # SUTI-experten
 
-En experimentell rådgivare som stöd vid implementation av SUTI-standarden (Standardized Utilization of Transport Information) för informationsutbyte i anropsstyrd trafik. Den svarar utifrån standardens egna dokument, XML-schemat, JSON Schema och uppräkningsvärdena.
+An experimental AI advisor that supports implementation of the SUTI standard (Standardized Utilization of Transport Information) for information exchange in demand responsive transport. It answers from the standard's own documents, the XML schema, the JSON Schema and the enumerations, in the language you write in.
 
-SUTI-experten är en *skill*: en instruktion och en uppsättning referensfiler som en AI-assistent läser när frågan gäller SUTI. Den följer det öppna formatet [Agent Skills](https://agentskills.io) och fungerar därför i flera assistenter. Se [suti.se](https://suti.se) för mer information om SUTI.
+SUTI-experten is a *skill*: an instruction and a set of reference files that an AI assistant reads when a question concerns SUTI. It follows the open [Agent Skills](https://agentskills.io) format and therefore works in several assistants. See [suti.se](https://suti.se) for more information about SUTI.
 
-*In English: an experimental advisor for implementing the SUTI standard for demand responsive transport. It is an Agent Skill with the standard's documents, schemas and enumerations as reference files, one folder per version. It answers in the language you write in. Installation steps are below, in Swedish.*
+## Versions
 
-## Versioner
+SUTI-experten contains every version of the standard: 2026.3, 2026.2, 2026.1, 2025.2, 2025.1.1, 2025.1. It answers from **2026.3**, the latest, unless you say otherwise. Write for example "answer from 2026.1" to switch. Every answer starts by stating which version it refers to. The originals are available as tags in [SUTI-se/SUTI](https://github.com/SUTI-se/SUTI/tags).
 
-SUTI-experten innehåller alla versioner av standarden: 2026.3, 2026.2, 2026.1, 2025.2, 2025.1.1, 2025.1. Den svarar utifrån **2026.3**, den senaste, om du inte säger något annat. Skriv till exempel "svara utifrån 2026.1" för att byta. Varje svar inleds med vilken version det gäller. Originalen finns som taggar i [SUTI-se/SUTI](https://github.com/SUTI-se/SUTI/tags).
+## Getting started
 
-## Ta i bruk
+### Claude (web and desktop app)
 
-### Claude (webb och skrivbordsapp)
+1. Open **Customize** and select **Plugins**.
+2. Select **Add** and then **Add marketplace**.
+3. Enter `SUTI-se/suti-experten` and install the plugin **suti-experten**.
 
-1. Öppna **Customize** och välj **Plugins**.
-2. Välj **Add** och sedan **Add marketplace**.
-3. Ange `SUTI-se/suti-experten` och installera pluginet **suti-experten**.
+Turn on **Sync automatically** to receive new versions of the standard as they are released. Code execution and file creation must be turned on under **Settings > Capabilities**.
 
-Slå på **Sync automatically** för att få nya versioner av standarden när de ges ut. Kodkörning och filskapande måste vara påslaget under **Settings > Capabilities**.
-
-Alternativt: ladda ner [suti-experten-skill.zip](https://github.com/SUTI-se/suti-experten/releases/latest/download/suti-experten-skill.zip) och ladda upp den under **Customize > Skills > + > Create skill > Upload a skill**.
+Alternatively, download [suti-experten-skill.zip](https://github.com/SUTI-se/suti-experten/releases/latest/download/suti-experten-skill.zip) and upload it under **Customize > Skills > + > Create skill > Upload a skill**.
 
 ### Claude Code
 
@@ -29,22 +27,22 @@ Alternativt: ladda ner [suti-experten-skill.zip](https://github.com/SUTI-se/suti
 /plugin install suti-experten@suti
 ```
 
-### ChatGPT i en arbetsyta (Business, Enterprise, Edu)
+### ChatGPT in a workspace (Business, Enterprise, Edu)
 
-En administratör importerar repot: **Admin > Plugins > Add > Import marketplace**, med adressen `https://github.com/SUTI-se/suti-experten`. Därefter kan medlemmarna installera pluginet, och arbetsytan hämtar nya versioner automatiskt.
+An administrator imports the repository: **Admin > Plugins > Add > Import marketplace**, with the address `https://github.com/SUTI-se/suti-experten`. Members can then install the plugin, and the workspace picks up new versions automatically.
 
-### ChatGPT på personligt abonnemang
+### ChatGPT on a personal plan
 
-Personliga abonnemang kan inte lägga till en skill på webben. Skapa i stället ett eget projekt:
+Personal plans cannot add a skill on the web. Create a project of your own instead:
 
-1. Ladda ner [suti-experten-projekt.zip](https://github.com/SUTI-se/suti-experten/releases/latest/download/suti-experten-projekt.zip) och packa upp den.
-2. Skapa ett projekt i ChatGPT och kalla det till exempel SUTI-experten.
-3. Öppna projektets inställningar och klistra in innehållet i `INSTRUKTION.md` i fältet för instruktioner.
-4. Ladda upp versionsfilerna som källor i projektet. Det finns en fil per version, `SUTI_<version>.txt`.
+1. Download [suti-experten-project.zip](https://github.com/SUTI-se/suti-experten/releases/latest/download/suti-experten-project.zip) and unpack it.
+2. Create a project in ChatGPT and name it, for example, SUTI-experten.
+3. Open the project settings and paste the contents of `INSTRUCTIONS.md` into the instructions field.
+4. Upload the version files as sources in the project. There is one file per version, `SUTI_<version>.txt`.
 
-Ladda alltid upp `SUTI_2026.3.txt`. Gratisplanen rymmer 5 filer per projekt och 3 uppladdningar per dag, så välj därutöver de äldre versioner du behöver; betalda abonnemang rymmer alla 6. Projektet svarar bara utifrån de versioner som är uppladdade. Filerna finns också i mappen [`projekt/`](projekt/).
+Always upload `SUTI_2026.3.txt`. The free plan allows 5 files per project and 3 uploads per day, so beyond that choose the older versions you need; paid plans have room for all 6. The project only answers from the versions that have been uploaded. The files are also in the [`project/`](project/) folder.
 
-### Codex (skrivbordsapp och CLI)
+### Codex (desktop app and CLI)
 
 ```
 codex plugin marketplace add SUTI-se/suti-experten
@@ -53,35 +51,35 @@ codex plugin add suti-experten@suti
 
 ### Microsoft 365 Copilot
 
-Kräver tilläggslicensen för Microsoft 365 Copilot. Ladda ner [suti-experten-skill-platt.zip](https://github.com/SUTI-se/suti-experten/releases/latest/download/suti-experten-skill-platt.zip). I Copilot Chat: **Agents > More agents**, öppna menyn vid **Add** och välj **Upload skill**.
+Requires the Microsoft 365 Copilot add-on licence. Download [suti-experten-skill-flat.zip](https://github.com/SUTI-se/suti-experten/releases/latest/download/suti-experten-skill-flat.zip). In Copilot Chat, go to **Agents > More agents**, open the menu next to **Add** and select **Upload skill**.
 
-### GitHub Copilot och andra verktyg
+### GitHub Copilot and other tools
 
-Verktyg som läser Agent Skills hittar skillen i mappen [`skills/suti-experten/`](skills/suti-experten/). Med GitHub CLI:
+Tools that read Agent Skills find the skill in the [`skills/suti-experten/`](skills/suti-experten/) folder. With GitHub CLI:
 
 ```
 gh skill install SUTI-se/suti-experten suti-experten
 ```
 
-Annars: kopiera mappen `skills/suti-experten/` till verktygets skill-mapp, till exempel `~/.agents/skills/`.
+Otherwise, copy the `skills/suti-experten/` folder to the tool's skills folder, for example `~/.agents/skills/`.
 
-## Personuppgifter
+## Personal data
 
-Klistra inte in meddelanden med verkliga personuppgifter. Ta bort eller byt ut personnummer, namn och adresser innan ett meddelande lämnas för tolkning.
+Do not paste messages that contain real personal data. Remove or replace personal identity numbers, names and addresses before submitting a message for interpretation.
 
-## Innehåll och ursprung
+## Contents and origin
 
-Referensfilerna byggs ur taggarna i [SUTI-se/SUTI](https://github.com/SUTI-se/SUTI). PDF-dokumenten är omvandlade till text, så sidbrytningar och tabeller kan se annorlunda ut än i originalen. Vid skillnader gäller originalen.
+The reference files are built from the tags in [SUTI-se/SUTI](https://github.com/SUTI-se/SUTI). The PDF documents have been converted to text, so page breaks and tables may look different from the originals. Where they differ, the originals apply.
 
-| Mapp eller fil | Innehåll |
+| Folder or file | Contents |
 |---|---|
-| `skills/suti-experten/SKILL.md` | Instruktionen |
-| `skills/suti-experten/references/<version>/` | Dokument, scheman och uppräkningsvärden per version |
-| `projekt/` | Instruktion och en samlad fil per version för ett eget projekt |
-| `plugin.json`, `.claude-plugin/` | Manifest för plugin-installation |
+| `skills/suti-experten/SKILL.md` | The instruction |
+| `skills/suti-experten/references/<version>/` | Documents, schemas and enumeration values per version |
+| `project/` | Instruction and one combined file per version, for a project of your own |
+| `plugin.json`, `.claude-plugin/` | Manifests for plugin installation |
 
-Svaren är ett stöd och ersätter inte standarden. Kontrollera alltid mot originaldokumenten.
+The answers are a support and do not replace the standard. Always check against the original documents.
 
-## Frågor och fel
+## Questions and issues
 
-Öppna ett ärende här i repot.
+Open an issue in this repository.

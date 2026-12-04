@@ -1,11 +1,16 @@
 {
   "name": "suti-experten",
-  "description": "Rådgivare för implementation av SUTI-standarden för anropsstyrd trafik. Svarar utifrån den senaste versionen och kan på begäran svara utifrån en äldre.",
+  "description": "Advisor for implementing the SUTI standard for demand responsive transport. Answers from the latest version and, on request, from an older one.",
   "author": {
     "name": "SUTI",
     "url": "https://suti.se"
   },
   "homepage": "https://suti.se",
   "repository": "https://github.com/SUTI-se/suti-experten",
-  "keywords": ["SUTI", "anropsstyrd trafik", "demand responsive transport", "DRT"]
+  "keywords": [
+    "SUTI",
+    "demand responsive transport",
+    "DRT",
+    "anropsstyrd trafik"
+  ]
 }
