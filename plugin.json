@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "suti-experten",
-  "version": "2026.3.0",
+  "version": "2026.3.1",
   "description": "Advisor for implementing the SUTI standard for demand responsive transport. Answers from the latest version and, on request, from an older one.",
   "homepage": "https://suti.se",
   "repository": "https://github.com/SUTI-se/suti-experten",
@@ -23,5 +23,6 @@
         "Help me create a Self Declaration."
       ]
     }
-  }
+  },
+  "license": "CC0-1.0"
 }

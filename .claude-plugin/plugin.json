@@ -1,5 +1,6 @@
 {
   "name": "suti-experten",
+  "displayName": "SUTI-experten",
   "description": "Advisor for implementing the SUTI standard for demand responsive transport. Answers from the latest version and, on request, from an older one.",
   "author": {
     "name": "SUTI",
@@ -12,5 +13,6 @@
     "demand responsive transport",
     "DRT",
     "anropsstyrd trafik"
-  ]
+  ],
+  "license": "CC0-1.0"
 }
