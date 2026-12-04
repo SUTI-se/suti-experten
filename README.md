@@ -16,7 +16,7 @@ SUTI-experten contains every version of the standard: 2026.3, 2026.2, 2026.1, 20
 2. Select **Add** and then **Add marketplace**.
 3. Enter `SUTI-se/suti-experten` and install the plugin **suti-experten**.
 
-Turn on **Sync automatically** to receive new versions of the standard as they are released. Code execution and file creation must be turned on under **Settings > Capabilities**.
+When a new version of the standard is released, open **Add > Manage marketplaces**, open the menu next to **suti-experten** and select **Check for updates**. Code execution and file creation must be turned on under **Settings > Capabilities**.
 
 Alternatively, download [suti-experten-skill.zip](https://github.com/SUTI-se/suti-experten/releases/latest/download/suti-experten-skill.zip) and upload it under **Customize > Skills > + > Create skill > Upload a skill**.
 
