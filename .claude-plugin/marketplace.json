@@ -1,0 +1,15 @@
+{
+  "name": "suti",
+  "description": "SUTI:s egna plugin för AI-assistenter: stöd vid implementation av SUTI-standarden för anropsstyrd trafik.",
+  "owner": {
+    "name": "SUTI",
+    "url": "https://suti.se"
+  },
+  "plugins": [
+    {
+      "name": "suti-experten",
+      "source": "./",
+      "description": "Rådgivare för implementation av SUTI-standarden för anropsstyrd trafik. Svarar utifrån den senaste versionen och kan på begäran svara utifrån en äldre."
+    }
+  ]
+}

@@ -1,0 +1,4674 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://suti.se/schema/SUTI_Message.schema.json",
+  "title": "SUTI Message Schema",
+  "description": "JSON Schema for SUTI (Standardized Utilization of Transport Information) messages. Version 2026 draft.",
+  "version": "2026.1",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "Reference to the JSON Schema for validation"
+    },
+    "msg": {
+      "$ref": "#/$defs/msg"
+    },
+    "sutiMessages": {
+      "type": "array",
+      "description": "Array of complete SUTI messages for batch transmission",
+      "items": {
+        "$ref": "#"
+      },
+      "minItems": 1
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "msg"
+      ],
+      "not": {
+        "required": [
+          "sutiMessages"
+        ]
+      }
+    },
+    {
+      "required": [
+        "sutiMessages"
+      ],
+      "not": {
+        "required": [
+          "msg"
+        ]
+      },
+      "properties": {
+        "$schema": true,
+        "sutiMessages": true
+      },
+      "unevaluatedProperties": false
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1000",
+                  "1001",
+                  "1002"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "resourceInformation": {
+            "$ref": "#/$defs/resource"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1010",
+                  "1011",
+                  "1012"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "resourceInformation": {
+            "$ref": "#/$defs/resource"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1061",
+                  "6061"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "ratings": {
+            "$ref": "#/$defs/ratingList"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1100",
+                  "1101",
+                  "1102"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "bulkLocationRequest": {
+            "$ref": "#/$defs/bulkLocationRequest"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1110",
+                  "1111",
+                  "1112"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "bulkLocationList": {
+            "$ref": "#/$defs/bulkLocationList"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1500",
+                  "1501"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "infoRequest": {
+            "$ref": "#/$defs/infoRequest"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1600",
+                  "1601"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "infoResponse": {
+            "$ref": "#/$defs/infoResponse"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "1920"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "resourceAllocation": {
+            "$ref": "#/$defs/resourceAllocation"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2000",
+                  "2900"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "order": {
+            "$ref": "#/$defs/order"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2001",
+                  "2003",
+                  "2005",
+                  "2006",
+                  "2007"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2002"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "orderReject": {
+            "$ref": "#/$defs/orderReject"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2011",
+                  "2021",
+                  "2111"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "cancellationConsequence": {
+            "$ref": "#/$defs/cancellationConsequence"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2012",
+                  "2022",
+                  "2112"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "cancellationConsequence": {
+            "$ref": "#/$defs/cancellationConsequence"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2020"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "nodeCancellation": {
+            "$ref": "#/$defs/nodeCancellation"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2030"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2100",
+                  "2101"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "driverSession": {
+            "$ref": "#/$defs/driverSession"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2060"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "providerOrderUpdate": {
+            "$ref": "#/$defs/providerOrderUpdate"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2102"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "driverSessionReject": {
+            "$ref": "#/$defs/driverSessionReject"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2800",
+                  "2801",
+                  "2541",
+                  "6800"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "orderTemplate": {
+            "$ref": "#/$defs/orderTemplate"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2810"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "scheduleElementOrderList": {
+            "$ref": "#/$defs/scheduleElementOrderList"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1020",
+                  "3000",
+                  "3001",
+                  "3003",
+                  "3004",
+                  "3013"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "resourceDispatch": {
+            "$ref": "#/$defs/resource",
+            "description": "XSD element resourceDispatch (resourceType). Msgs 1020, 3000, 3001, 3003, 3004, 3013."
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "4001"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "order": {
+            "$ref": "#/$defs/order"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "4010",
+                  "4040"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "pickupConfirmation": {
+            "$ref": "#/$defs/pickupConfirmation"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "4100"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "actionRequest": {
+            "$ref": "#/$defs/actionRequest"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "5000"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "messageTo": {
+            "$ref": "#/$defs/manualDescription"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "5020"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "locationRequest": {
+            "$ref": "#/$defs/locationRequest"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "5021"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "geographicLocation": {
+            "$ref": "#/$defs/geographicLocation"
+          },
+          "addressLocation": {
+            "$ref": "#/$defs/address"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2531",
+                  "6001"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "orderReport": {
+            "$ref": "#/$defs/orderReport"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "6500"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "deliveryNote": {
+            "$ref": "#/$defs/deliveryNote"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "7000",
+                  "7001"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "8000",
+                  "8010",
+                  "8101",
+                  "8102",
+                  "8111",
+                  "8181",
+                  "8199"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "accounting": {
+            "$ref": "#/$defs/accounting"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1021",
+                  "1023",
+                  "1024"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1022",
+                  "1025",
+                  "4012"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "messageTo": {
+            "$ref": "#/$defs/manualDescription"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2010",
+                  "2013",
+                  "2023"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "4011"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "event": {
+            "$ref": "#/$defs/event"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "4020",
+                  "7100",
+                  "7101"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "order": {
+            "$ref": "#/$defs/order"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "4031",
+                  "4041",
+                  "4042",
+                  "5011"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "5010",
+                  "7030",
+                  "7031"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "messageTo": {
+            "$ref": "#/$defs/manualDescription"
+          },
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1060",
+                  "1062",
+                  "6060",
+                  "6062"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1120",
+                  "1121",
+                  "1122"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "1921",
+                  "1922"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2031",
+                  "2032",
+                  "2050",
+                  "2061"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2040"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "orderLink": {
+            "$ref": "#/$defs/orderLink"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2103",
+                  "2104",
+                  "2105",
+                  "2106",
+                  "2107",
+                  "2110",
+                  "2113"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2530",
+                  "2532",
+                  "2540"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "2901"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "authorizationAccept": {
+            "$ref": "#/$defs/authorizationAccept"
+          },
+          "$schema": true
+        },
+        "required": [
+          "msg"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "2902",
+                  "3002"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "4000",
+                  "4002",
+                  "4021"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "4101",
+                  "4102"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "5001",
+                  "5002"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "6501",
+                  "6502",
+                  "6503",
+                  "6510",
+                  "6511"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "const": "6810"
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "enum": [
+                  "7002",
+                  "7010",
+                  "7011",
+                  "7015",
+                  "7020",
+                  "7021",
+                  "7099"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": {
+        "properties": {
+          "msg": true,
+          "$schema": true
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "msg": {
+            "properties": {
+              "msgType": {
+                "not": {
+                  "$ref": "#/$defs/msgTypeEnum"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "msg"
+        ]
+      },
+      "then": false
+    }
+  ],
+  "$defs": {
+    "msgTypeEnum": {
+      "type": "string",
+      "description": "Valid SUTI message type codes (centralized for reuse). Mirrors the msgType enumeration in SUTI_Message.xsd.",
+      "enum": [
+        "1000",
+        "1001",
+        "1002",
+        "1010",
+        "1011",
+        "1012",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1060",
+        "1061",
+        "1062",
+        "1100",
+        "1101",
+        "1102",
+        "1110",
+        "1111",
+        "1112",
+        "1120",
+        "1121",
+        "1122",
+        "1500",
+        "1501",
+        "1600",
+        "1601",
+        "1920",
+        "1921",
+        "1922",
+        "2000",
+        "2001",
+        "2002",
+        "2003",
+        "2005",
+        "2006",
+        "2007",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2030",
+        "2031",
+        "2032",
+        "2040",
+        "2050",
+        "2060",
+        "2061",
+        "2100",
+        "2101",
+        "2102",
+        "2103",
+        "2104",
+        "2105",
+        "2106",
+        "2107",
+        "2110",
+        "2111",
+        "2112",
+        "2113",
+        "2530",
+        "2531",
+        "2532",
+        "2540",
+        "2541",
+        "2800",
+        "2801",
+        "2810",
+        "2900",
+        "2901",
+        "2902",
+        "3000",
+        "3001",
+        "3002",
+        "3003",
+        "3004",
+        "3013",
+        "4000",
+        "4001",
+        "4002",
+        "4010",
+        "4011",
+        "4012",
+        "4020",
+        "4021",
+        "4031",
+        "4040",
+        "4041",
+        "4042",
+        "4100",
+        "4101",
+        "4102",
+        "5000",
+        "5001",
+        "5002",
+        "5010",
+        "5011",
+        "5020",
+        "5021",
+        "6001",
+        "6060",
+        "6061",
+        "6062",
+        "6500",
+        "6501",
+        "6502",
+        "6503",
+        "6510",
+        "6511",
+        "6800",
+        "6810",
+        "7000",
+        "7001",
+        "7002",
+        "7010",
+        "7011",
+        "7015",
+        "7020",
+        "7021",
+        "7030",
+        "7031",
+        "7099",
+        "7100",
+        "7101",
+        "8000",
+        "8010",
+        "8101",
+        "8102",
+        "8111",
+        "8181",
+        "8199"
+      ]
+    },
+    "msg": {
+      "type": "object",
+      "description": "Common message header for all SUTI messages",
+      "properties": {
+        "msgType": {
+          "$ref": "#/$defs/msgTypeEnum",
+          "description": "Message type code (4 digits)"
+        },
+        "msgName": {
+          "type": "string",
+          "description": "SUTI name of this message"
+        },
+        "msgTimeStamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the message was created"
+        },
+        "infoTimeStamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the information content"
+        },
+        "orgSender": {
+          "$ref": "#/$defs/org",
+          "description": "Sending organization"
+        },
+        "orgReceiver": {
+          "$ref": "#/$defs/org",
+          "description": "Receiving organization"
+        },
+        "idMsg": {
+          "$ref": "#/$defs/id",
+          "description": "Unique message identifier"
+        },
+        "referencesTo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/referenceToMsg"
+          },
+          "description": "References to related messages"
+        },
+        "idVersion": {
+          "$ref": "#/$defs/id",
+          "description": "Schema version identifier"
+        },
+        "clientContactReference": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contactInfo"
+          },
+          "description": "Contact reference information at message level"
+        }
+      },
+      "required": [
+        "msgType",
+        "orgSender",
+        "orgReceiver",
+        "idMsg"
+      ],
+      "additionalProperties": false
+    },
+    "id": {
+      "type": "object",
+      "description": "Generic identifier with source and value",
+      "properties": {
+        "src": {
+          "type": "string",
+          "description": "Source/namespace of the identifier"
+        },
+        "id": {
+          "type": "string",
+          "description": "The identifier value"
+        },
+        "unique": {
+          "type": "boolean",
+          "description": "Whether this identifier is globally unique"
+        }
+      },
+      "required": [
+        "src",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "org": {
+      "type": "object",
+      "description": "Organization identifier",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Organization name"
+        },
+        "idOrg": {
+          "$ref": "#/$defs/id",
+          "description": "Organization identifier"
+        }
+      },
+      "required": [
+        "name",
+        "idOrg"
+      ],
+      "additionalProperties": false
+    },
+    "referenceToMsg": {
+      "type": "object",
+      "description": "Reference to another message (must have at least one identifier)",
+      "properties": {
+        "idDriverSession": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "idMsg": {
+          "$ref": "#/$defs/id"
+        },
+        "idOrder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "idVehicle": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "idDriver": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "idSuborder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "idNode": {
+          "$ref": "#/$defs/id"
+        },
+        "idMsgRef": {
+          "$ref": "#/$defs/idMsgRef"
+        },
+        "idPassword": {
+          "$ref": "#/$defs/id"
+        },
+        "idRejectReason": {
+          "$ref": "#/$defs/id"
+        },
+        "idReceipt": {
+          "$ref": "#/$defs/id"
+        },
+        "idAuthorization": {
+          "$ref": "#/$defs/id"
+        },
+        "idOrderStatus": {
+          "$ref": "#/$defs/id"
+        },
+        "idOrderTemplate": {
+          "$ref": "#/$defs/id"
+        },
+        "idResponse": {
+          "$ref": "#/$defs/id"
+        },
+        "idOrderForward": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idOrderForwardRef"
+          }
+        },
+        "idRunoffGroup": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "idDriverSession"
+          ]
+        },
+        {
+          "required": [
+            "idMsg"
+          ]
+        },
+        {
+          "required": [
+            "idOrder"
+          ]
+        },
+        {
+          "required": [
+            "idVehicle"
+          ]
+        },
+        {
+          "required": [
+            "idDriver"
+          ]
+        },
+        {
+          "required": [
+            "idSuborder"
+          ]
+        },
+        {
+          "required": [
+            "idNode"
+          ]
+        },
+        {
+          "required": [
+            "idMsgRef"
+          ]
+        },
+        {
+          "required": [
+            "idPassword"
+          ]
+        },
+        {
+          "required": [
+            "idRejectReason"
+          ]
+        },
+        {
+          "required": [
+            "idReceipt"
+          ]
+        },
+        {
+          "required": [
+            "idAuthorization"
+          ]
+        },
+        {
+          "required": [
+            "idOrderStatus"
+          ]
+        },
+        {
+          "required": [
+            "idOrderTemplate"
+          ]
+        },
+        {
+          "required": [
+            "idResponse"
+          ]
+        },
+        {
+          "required": [
+            "idOrderForward"
+          ]
+        },
+        {
+          "required": [
+            "idRunoffGroup"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "address": {
+      "type": "object",
+      "description": "Physical address",
+      "properties": {
+        "addressName": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "streetNo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "streetNoLetter": {
+          "type": "string"
+        },
+        "postalNo": {
+          "type": "string"
+        },
+        "community": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "geographicLocation": {
+          "$ref": "#/$defs/geographicLocation"
+        },
+        "idAddressName": {
+          "$ref": "#/$defs/id"
+        },
+        "idCommunity": {
+          "$ref": "#/$defs/id"
+        },
+        "idCountry": {
+          "$ref": "#/$defs/id"
+        },
+        "idPostalCode": {
+          "$ref": "#/$defs/id"
+        },
+        "idStreet": {
+          "$ref": "#/$defs/id"
+        },
+        "idZone": {
+          "$ref": "#/$defs/id"
+        },
+        "manualDescriptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manualDescription"
+          }
+        },
+        "mapPage": {
+          "type": "string"
+        },
+        "idMap": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "geographicLocation": {
+      "type": "object",
+      "description": "Geographic coordinates",
+      "properties": {
+        "typeOfCoordinate": {
+          "type": "string",
+          "enum": [
+            "WGS-84",
+            "RT90",
+            "SWEREF99"
+          ],
+          "default": "WGS-84"
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude (WGS-84: -90 to 90)",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "description": "Longitude (WGS-84: -180 to 180)",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "precision": {
+          "type": "integer",
+          "description": "Coordinate precision in meters"
+        },
+        "zone": {
+          "type": "string",
+          "description": "Description of a geographic area agreed between client and provider"
+        },
+        "speed": {
+          "type": "number",
+          "description": "Speed in meters per second"
+        },
+        "speedSource": {
+          "type": "string",
+          "enum": [
+            "gpsunit",
+            "taximeter",
+            "canbus"
+          ]
+        },
+        "direction": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Direction in degrees"
+        },
+        "height": {
+          "type": "number",
+          "description": "Height in meters"
+        },
+        "deviationSpeed": {
+          "type": "number",
+          "description": "Speed deviation"
+        }
+      },
+      "required": [
+        "lat",
+        "lon",
+        "precision",
+        "typeOfCoordinate"
+      ],
+      "additionalProperties": false
+    },
+    "order": {
+      "type": "object",
+      "description": "Transport order",
+      "properties": {
+        "idOrder": {
+          "$ref": "#/$defs/id",
+          "description": "Order identifier from the client"
+        },
+        "orderStatus": {
+          "$ref": "#/$defs/orderStatus"
+        },
+        "agreement": {
+          "$ref": "#/$defs/agreement"
+        },
+        "economyOrder": {
+          "$ref": "#/$defs/economy"
+        },
+        "orgProvider": {
+          "$ref": "#/$defs/org"
+        },
+        "process": {
+          "$ref": "#/$defs/process"
+        },
+        "resourceOrder": {
+          "$ref": "#/$defs/resource"
+        },
+        "route": {
+          "$ref": "#/$defs/route"
+        }
+      },
+      "additionalProperties": false
+    },
+    "orderStatus": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "none",
+            "started",
+            "completed",
+            "noShow",
+            "confirmed",
+            "dispatching",
+            "dispatched",
+            "cancelled"
+          ]
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "description": "Route with nodes",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "description": "A point in a route (pickup, destination, etc.)",
+      "properties": {
+        "nodeSeqNo": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Sequence number of the node"
+        },
+        "nodeType": {
+          "type": "string",
+          "enum": [
+            "action",
+            "navigation",
+            "pickup",
+            "destination"
+          ],
+          "description": "Type of node"
+        },
+        "subnodeType": {
+          "type": "string",
+          "enum": [
+            "break",
+            "driverAssist",
+            "mobAidPickup",
+            "mobAidDropoff",
+            "ferryDeparture",
+            "ferryArrival",
+            "waitForInstructions",
+            "flagStop",
+            "refuel",
+            "pullIn",
+            "pullOut"
+          ]
+        },
+        "addressNode": {
+          "$ref": "#/$defs/address"
+        },
+        "contents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/content"
+          }
+        },
+        "nodeProcess": {
+          "$ref": "#/$defs/nodeProcess"
+        },
+        "times": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time"
+          }
+        }
+      },
+      "required": [
+        "nodeSeqNo",
+        "nodeType"
+      ],
+      "additionalProperties": false
+    },
+    "nodeProcess": {
+      "type": "object",
+      "properties": {
+        "sendInformationArrival": {
+          "type": "string",
+          "enum": [
+            "alwaysSend",
+            "neverSend",
+            "allowSend"
+          ]
+        },
+        "sendInformationDelay": {
+          "type": "string",
+          "enum": [
+            "alwaysSend",
+            "neverSend",
+            "allowSend"
+          ]
+        },
+        "sendInformationDispatch": {
+          "type": "string",
+          "enum": [
+            "alwaysSend",
+            "neverSend",
+            "allowSend"
+          ]
+        },
+        "sendInformationContent": {
+          "$ref": "#/$defs/contactInfo"
+        }
+      },
+      "additionalProperties": false
+    },
+    "content": {
+      "type": "object",
+      "description": "Passenger or goods content",
+      "properties": {
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "traveller",
+            "parcel",
+            "action",
+            "navigation",
+            "companion",
+            "coTraveller",
+            "child",
+            "animal"
+          ]
+        },
+        "contentSeqNo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "maxTravelDuration": {
+          "type": "integer",
+          "description": "Maximum travel duration in minutes"
+        },
+        "contactInfo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contactInfo"
+          }
+        },
+        "mobilityAids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mobilityAid"
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "economy": {
+          "$ref": "#/$defs/economy"
+        },
+        "resource": {
+          "$ref": "#/$defs/resourceSpec"
+        },
+        "subOrder": {
+          "$ref": "#/$defs/subOrder"
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "female",
+            "male",
+            "child"
+          ]
+        },
+        "connection": {
+          "$ref": "#/$defs/connection"
+        },
+        "product": {
+          "$ref": "#/$defs/product"
+        }
+      },
+      "additionalProperties": false
+    },
+    "contactInfo": {
+      "type": "object",
+      "properties": {
+        "contactType": {
+          "type": "string",
+          "enum": [
+            "mail",
+            "phone",
+            "fax",
+            "otherInfo",
+            "sms",
+            "bookingAgent",
+            "web"
+          ]
+        },
+        "contactValue": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "mobilityAid": {
+      "type": "object",
+      "properties": {
+        "mobilityAidType": {
+          "type": "string",
+          "enum": [
+            "wheelchair",
+            "electricWheelchair",
+            "rollator",
+            "cane",
+            "crutches",
+            "walkingFrame",
+            "visualAid",
+            "hearingAid",
+            "stretcher",
+            "childSeat",
+            "babyCarriage"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "description": "Event report item",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "acceptOrder",
+            "start",
+            "stop",
+            "pickup",
+            "destination",
+            "navigation",
+            "action",
+            "passengerInVehicle",
+            "passengerDropped",
+            "noShow",
+            "parcelInVehicle",
+            "parcelDropped",
+            "actionDone",
+            "navigationDone",
+            "cancelAtDoor",
+            "vehicleAtNode",
+            "infoToContent",
+            "dispatchConfirmationSent",
+            "delayConfirmationSent",
+            "arrivalConfirmationSent"
+          ]
+        },
+        "eventNode": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "required": [
+        "eventType"
+      ],
+      "additionalProperties": false
+    },
+    "pickupConfirmation": {
+      "type": "object",
+      "description": "Node-event confirmation used by messages 4010 and 4040",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "passengerInVehicle",
+            "passengerDropped",
+            "noShow",
+            "parcelInVehicle",
+            "parcelDropped",
+            "actionDone",
+            "navigationDone",
+            "cancelAtDoor",
+            "vehicleAtNode",
+            "infoToContent",
+            "dispatchConfirmationSent",
+            "delayConfirmationSent",
+            "arrivalConfirmationSent",
+            "start",
+            "stop",
+            "acceptOrder",
+            "vehicleExitNode",
+            "noContentAtNode",
+            "contentAtNode",
+            "contentNoShow"
+          ]
+        },
+        "nodeConfirmed": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "additionalProperties": false
+    },
+    "process": {
+      "type": "object",
+      "description": "Order processing settings",
+      "properties": {
+        "allowForward": {
+          "type": "boolean"
+        },
+        "allowRouting": {
+          "type": "boolean"
+        },
+        "automaticStatus": {
+          "type": "boolean"
+        },
+        "deliveryNote": {
+          "type": "boolean"
+        },
+        "dispatch": {
+          "type": "boolean"
+        },
+        "dispatchResponsible": {
+          "type": "string",
+          "enum": [
+            "client",
+            "provider"
+          ]
+        },
+        "manualDispatch": {
+          "type": "boolean"
+        },
+        "orderAlteration": {
+          "type": "boolean"
+        },
+        "pickupConfirmation": {
+          "type": "string",
+          "enum": [
+            "notRequested",
+            "standard",
+            "extended"
+          ]
+        },
+        "preOrder": {
+          "type": "string"
+        },
+        "preorderedVehicle": {
+          "type": "boolean"
+        },
+        "report": {
+          "type": "boolean"
+        },
+        "statusDistance": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "trafficControl": {
+          "type": "boolean"
+        },
+        "multiDispatch": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allowRouting",
+        "dispatchResponsible"
+      ],
+      "additionalProperties": false
+    },
+    "agreement": {
+      "type": "object",
+      "properties": {
+        "nameAgreement": {
+          "type": "string"
+        },
+        "idAgreement": {
+          "$ref": "#/$defs/id"
+        },
+        "product": {
+          "$ref": "#/$defs/product"
+        }
+      },
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "nameProduct": {
+          "type": "string"
+        },
+        "idProduct": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "idProduct"
+      ],
+      "additionalProperties": false
+    },
+    "economy": {
+      "type": "object",
+      "properties": {
+        "priceEstimate": {
+          "$ref": "#/$defs/amount"
+        },
+        "priceFixed": {
+          "$ref": "#/$defs/amount"
+        },
+        "payments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/payment"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "amount": {
+      "type": "object",
+      "properties": {
+        "amountExclVat": {
+          "type": "number"
+        },
+        "amountInclVat": {
+          "type": "number"
+        },
+        "amountVat": {
+          "type": "number"
+        },
+        "vatPercent": {
+          "type": "number"
+        },
+        "idCurrency": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "amountInclVat"
+      ],
+      "additionalProperties": false
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "paymentType": {
+          "type": "string",
+          "enum": [
+            "cash",
+            "card",
+            "account",
+            "ticket",
+            "voucher",
+            "prepaidSocialFee",
+            "app",
+            "invoice"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/amount"
+        },
+        "documentType": {
+          "type": "string"
+        },
+        "noOfDocuments": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "resource": {
+      "type": "object",
+      "description": "Dispatched vehicle/driver resource",
+      "properties": {
+        "vehicle": {
+          "$ref": "#/$defs/vehicleResource"
+        },
+        "driver": {
+          "$ref": "#/$defs/driverResource"
+        },
+        "startLocation": {
+          "$ref": "#/$defs/geographicLocation"
+        },
+        "idOrg": {
+          "$ref": "#/$defs/id"
+        },
+        "resourceTime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time"
+          }
+        },
+        "resourceValidation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "validationTime": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/time"
+                }
+              },
+              "validationDescription": {
+                "$ref": "#/$defs/manualDescription"
+              },
+              "validationType": {
+                "type": "string",
+                "enum": [
+                  "logindriver",
+                  "bky",
+                  "taxidriverlicense"
+                ]
+              },
+              "validationMethod": {
+                "type": "string",
+                "enum": [
+                  "manual",
+                  "card",
+                  "system"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "manualDescriptionResource": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manualDescription"
+          }
+        },
+        "methodDispatch": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "change"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "capacity": {
+      "type": "object",
+      "properties": {
+        "seats": {
+          "$ref": "#/$defs/capacityItem"
+        },
+        "wheelchairs": {
+          "$ref": "#/$defs/capacityItem"
+        },
+        "stretchers": {
+          "$ref": "#/$defs/capacityItem"
+        },
+        "animals": {
+          "$ref": "#/$defs/capacityItem"
+        },
+        "luggage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/luggage"
+          }
+        },
+        "luggageArea": {
+          "type": "number"
+        },
+        "fullArea": {
+          "type": "number"
+        },
+        "stretcherArea": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "capacityItem": {
+      "type": "object",
+      "properties": {
+        "noOfSeats": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noOfItems": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noOfSeatsMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/position"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "vehicleResource": {
+      "type": "object",
+      "description": "Vehicle details for dispatched resource",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "capacity": {
+          "$ref": "#/$defs/capacity"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "location": {
+          "$ref": "#/$defs/geographicLocation"
+        },
+        "noOfVehicle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "taximeterType": {
+          "type": "string"
+        },
+        "taximeterSoftware": {
+          "type": "string"
+        },
+        "environmentalinfoVehicle": {
+          "$ref": "#/$defs/environmentalInformation"
+        },
+        "ratingsVehicle": {
+          "$ref": "#/$defs/ratingType"
+        },
+        "descriptionVehicle": {
+          "$ref": "#/$defs/vehicleDescription"
+        },
+        "vehicleLink": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "driverResource": {
+      "type": "object",
+      "description": "Driver details for dispatched resource",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "contactInfo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contactInfo"
+          }
+        },
+        "ratingsDriver": {
+          "$ref": "#/$defs/ratingType"
+        },
+        "driverLink": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resourceSpec": {
+      "type": "object",
+      "description": "Resource specification for content (vehicle/driver requirements)",
+      "properties": {
+        "vehicle": {
+          "$ref": "#/$defs/vehicleSpec"
+        },
+        "driver": {
+          "$ref": "#/$defs/driverSpec"
+        }
+      },
+      "additionalProperties": false
+    },
+    "vehicleSpec": {
+      "type": "object",
+      "description": "Vehicle specification (requirements for content)",
+      "properties": {
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "capacity": {
+          "$ref": "#/$defs/capacity"
+        }
+      },
+      "additionalProperties": false
+    },
+    "driverSpec": {
+      "type": "object",
+      "description": "Driver specification (requirements for content)",
+      "properties": {
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "subOrder": {
+      "type": "object",
+      "description": "Sub-order reference",
+      "properties": {
+        "orderIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "timeType": {
+          "type": "string",
+          "enum": [
+            "scheduled",
+            "calculated",
+            "estimated",
+            "actual",
+            "earliest",
+            "latest",
+            "promised"
+          ]
+        },
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dwellTime": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Dwell time in seconds"
+        },
+        "timeAccuracy": {
+          "type": "string"
+        },
+        "timeZone": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "manualDescription": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "manualText": {
+          "type": "string"
+        },
+        "sendToInvoice": {
+          "type": "boolean"
+        },
+        "sendToVehicle": {
+          "type": "boolean"
+        },
+        "sendToOperator": {
+          "type": "boolean"
+        },
+        "sendToContent": {
+          "type": "boolean"
+        },
+        "vehicleConfirmation": {
+          "type": "boolean"
+        },
+        "contentConfirmation": {
+          "type": "boolean"
+        },
+        "sendingOperator": {
+          "type": "string"
+        },
+        "idActionText": {
+          "$ref": "#/$defs/id"
+        },
+        "textTimestamp": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time"
+          }
+        }
+      },
+      "required": [
+        "manualText",
+        "sendToInvoice",
+        "sendToVehicle",
+        "sendToOperator",
+        "vehicleConfirmation"
+      ],
+      "additionalProperties": false
+    },
+    "bulkLocationRequest": {
+      "type": "object",
+      "properties": {
+        "locationListType": {
+          "type": "string"
+        },
+        "statusBreak": {
+          "type": "boolean"
+        },
+        "statusFree": {
+          "type": "boolean"
+        },
+        "statusNotInUse": {
+          "type": "boolean"
+        },
+        "statusOccupied": {
+          "type": "boolean"
+        },
+        "bulkIntervalRequest": {
+          "$ref": "#/$defs/locationRequest"
+        },
+        "bulkLocationAgreement": {
+          "$ref": "#/$defs/agreement"
+        },
+        "locationResource": {
+          "$ref": "#/$defs/resource"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bulkLocationList": {
+      "type": "object",
+      "properties": {
+        "isComplete": {
+          "type": "boolean"
+        },
+        "locationListType": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "msgSeqNo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "msgCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vehicleLocation"
+          }
+        }
+      },
+      "required": [
+        "locations"
+      ],
+      "additionalProperties": false
+    },
+    "vehicleLocation": {
+      "type": "object",
+      "properties": {
+        "vehicleIdProvider": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "O",
+            "F",
+            "B",
+            "N"
+          ],
+          "description": "O=Occupied, F=Free, B=Break, N=NotInUse"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "speed": {
+          "type": "number"
+        },
+        "direction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        }
+      },
+      "additionalProperties": false
+    },
+    "locationRequest": {
+      "type": "object",
+      "description": "XSD locationRequest. Used by msg 5020 and by bulkLocationRequest.bulkIntervalRequest (msgs 1100-1102).",
+      "properties": {
+        "timeFrom": {
+          "$ref": "#/$defs/time",
+          "description": "Time to start sending positions to Client"
+        },
+        "timeTo": {
+          "$ref": "#/$defs/time",
+          "description": "Time to stop sending positions to Client"
+        },
+        "interval": {
+          "type": "object",
+          "description": "Interval between positions",
+          "properties": {
+            "seconds": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "meter": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "orderReject": {
+      "type": "object",
+      "properties": {
+        "attributesReject": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "orderSentBefore": {
+          "type": "object",
+          "properties": {
+            "idMsg": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "idMsg"
+          ],
+          "additionalProperties": false
+        },
+        "orgNewProvider": {
+          "$ref": "#/$defs/org"
+        },
+        "resourceReject": {
+          "$ref": "#/$defs/resource"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cancellationConsequence": {
+      "type": "object",
+      "properties": {
+        "cancellationAcceptance": {
+          "type": "boolean"
+        },
+        "cancellationConsequence": {
+          "type": "boolean"
+        },
+        "economyCancellation": {
+          "$ref": "#/$defs/economy"
+        }
+      },
+      "required": [
+        "cancellationAcceptance",
+        "cancellationConsequence"
+      ],
+      "additionalProperties": false
+    },
+    "nodeCancellation": {
+      "type": "object",
+      "properties": {
+        "nodeStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nodeEnd": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "nodeStart"
+      ],
+      "additionalProperties": false
+    },
+    "orderForward": {
+      "type": "object",
+      "properties": {
+        "idOrderProvider": {
+          "$ref": "#/$defs/id"
+        },
+        "idOrderClient": {
+          "$ref": "#/$defs/id"
+        },
+        "orgClientForward": {
+          "$ref": "#/$defs/org"
+        },
+        "orgProviderForward": {
+          "$ref": "#/$defs/org"
+        }
+      },
+      "additionalProperties": false
+    },
+    "driverSession": {
+      "type": "object",
+      "properties": {
+        "idDriverSession": {
+          "$ref": "#/$defs/id"
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        "process": {
+          "$ref": "#/$defs/process"
+        },
+        "resourceDriverSession": {
+          "$ref": "#/$defs/resource"
+        },
+        "changelog": {
+          "$ref": "#/$defs/changelog"
+        },
+        "sessionNodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sessionNode"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "driverSessionReject": {
+      "type": "object",
+      "properties": {
+        "driverSession": {
+          "$ref": "#/$defs/driverSession"
+        },
+        "attributesReject": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "changelog": {
+          "$ref": "#/$defs/changelog"
+        }
+      },
+      "required": [
+        "driverSession",
+        "attributesReject",
+        "changelog"
+      ],
+      "additionalProperties": false
+    },
+    "changelog": {
+      "type": "object",
+      "properties": {
+        "logs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/changeLogEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "changeLogEntry": {
+      "type": "object",
+      "properties": {
+        "orderIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 2
+        },
+        "change": {
+          "type": "string",
+          "enum": [
+            "updated",
+            "moved",
+            "added",
+            "cancelled"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "sessionNode": {
+      "type": "object",
+      "properties": {
+        "orderIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "node": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "required": [
+        "orderIds",
+        "node"
+      ],
+      "additionalProperties": false
+    },
+    "providerOrderUpdate": {
+      "type": "object",
+      "properties": {
+        "updateType": {
+          "type": "string",
+          "enum": [
+            "timeUpdate",
+            "addressUpdate",
+            "contentUpdate",
+            "cancelation"
+          ]
+        },
+        "nodeUpdated": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "additionalProperties": false
+    },
+    "orderTemplate": {
+      "type": "object",
+      "description": "Repetitive order template (msg 2800, 2801, 2541, 6800). See 'How to use SUTI' 4.2 Repetitive Orders.",
+      "properties": {
+        "idOrderTemplate": {
+          "$ref": "#/$defs/id"
+        },
+        "orderTemplateName": {
+          "type": "string"
+        },
+        "orderTemplateCalendar": {
+          "$ref": "#/$defs/calendar"
+        },
+        "orderTemplateAgreement": {
+          "$ref": "#/$defs/agreement"
+        },
+        "scheduleElements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scheduleElement"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "idOrderTemplate",
+        "orderTemplateCalendar",
+        "scheduleElements"
+      ],
+      "additionalProperties": false
+    },
+    "calendar": {
+      "type": "object",
+      "properties": {
+        "validPeriod": {
+          "type": "object",
+          "properties": {
+            "validFrom": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "validTo": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "weekType": {
+              "type": "string",
+              "enum": [
+                "all",
+                "odd",
+                "even"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "validWeekdays": {
+          "$ref": "#/$defs/weekdays"
+        },
+        "additionalDates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "exceptionDates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "weekdays": {
+      "type": "object",
+      "properties": {
+        "monday": {
+          "type": "boolean"
+        },
+        "tuesday": {
+          "type": "boolean"
+        },
+        "wednesday": {
+          "type": "boolean"
+        },
+        "thursday": {
+          "type": "boolean"
+        },
+        "friday": {
+          "type": "boolean"
+        },
+        "saturday": {
+          "type": "boolean"
+        },
+        "sunday": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scheduleElement": {
+      "type": "object",
+      "description": "One scheduled element of an order template (XSD scheduleElement, redundant name prefixes dropped)",
+      "properties": {
+        "weekday": {
+          "$ref": "#/$defs/weekdays"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "referencesTo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/referenceToMsg"
+          }
+        },
+        "route": {
+          "$ref": "#/$defs/route"
+        },
+        "sequenceNo": {
+          "type": "integer",
+          "description": "XSD scheduleElementSequenceNbr"
+        },
+        "function": {
+          "type": "string",
+          "enum": [
+            "insert",
+            "delete",
+            "update"
+          ],
+          "description": "XSD scheduleElementFunction"
+        },
+        "response": {
+          "type": "string",
+          "description": "Return code (XSD scheduleElementResponse)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scheduleElementOrderList": {
+      "type": "object",
+      "description": "Confirmation of scheduled element orders (msg 2810)",
+      "properties": {
+        "scheduleElementOrders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "referencesTo": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/referenceToMsg"
+                }
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "orderListClosed": {
+                "type": "boolean",
+                "description": "True indicates that no more orders exist in the list"
+              }
+            },
+            "required": [
+              "date"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "scheduleElementOrders"
+      ],
+      "additionalProperties": false
+    },
+    "actionRequest": {
+      "type": "object",
+      "properties": {
+        "idAction": {
+          "$ref": "#/$defs/id"
+        },
+        "nodeAction": {
+          "$ref": "#/$defs/node"
+        },
+        "contactAction": {
+          "$ref": "#/$defs/contactInfo"
+        }
+      },
+      "additionalProperties": false
+    },
+    "orderReport": {
+      "type": "object",
+      "description": "Order report (msg 6001, 2531). eventReport flattened to events[] per JSON conventions.",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "summaryReports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/summaryReport"
+          },
+          "minItems": 1
+        },
+        "economyReports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/economyReport"
+          }
+        },
+        "orderStatus": {
+          "$ref": "#/$defs/orderStatus"
+        },
+        "resourceReport": {
+          "$ref": "#/$defs/resource"
+        }
+      },
+      "required": [
+        "summaryReports"
+      ],
+      "additionalProperties": false
+    },
+    "economyReport": {
+      "type": "object",
+      "description": "Economic information from the vehicle (taximeter). Not necessarily equal to the settlement between client and provider.",
+      "properties": {
+        "payments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/payment"
+          },
+          "minItems": 1,
+          "description": "XSD formOfPayment"
+        },
+        "subOrder": {
+          "$ref": "#/$defs/subOrder",
+          "description": "Used if the economy report is sent per suborder"
+        },
+        "nodeSeqNo": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Used if the economy report is sent per node"
+        }
+      },
+      "required": [
+        "payments"
+      ],
+      "additionalProperties": false
+    },
+    "summaryReport": {
+      "type": "object",
+      "description": "Vehicle, total time and total distance of an order",
+      "properties": {
+        "vehicle": {
+          "type": "string",
+          "description": "Vehicle that performed this order (identification in the provider system)"
+        },
+        "durationStart": {
+          "type": "integer",
+          "description": "Duration from start of order in seconds"
+        },
+        "distanceStart": {
+          "type": "integer",
+          "description": "Distance from start of order in meters"
+        },
+        "orderEnded": {
+          "type": "boolean",
+          "description": "Indicates that this order is finished"
+        },
+        "subOrder": {
+          "$ref": "#/$defs/subOrder"
+        }
+      },
+      "additionalProperties": false
+    },
+    "deliveryNote": {
+      "type": "object",
+      "description": "Delivery note (msg 6500). See 'How to use SUTI' 4.4 Delivery Note. eventReportDeliveryNote flattened to events[].",
+      "properties": {
+        "idReceipt": {
+          "$ref": "#/$defs/id",
+          "description": "Receipt number generated by taximeter"
+        },
+        "deliveryNoteType": {
+          "type": "string",
+          "enum": [
+            "debit",
+            "credit"
+          ]
+        },
+        "agreement": {
+          "$ref": "#/$defs/agreement"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "summaryReport": {
+          "$ref": "#/$defs/summaryReport"
+        },
+        "economyReports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/economyReport"
+          }
+        }
+      },
+      "required": [
+        "idReceipt",
+        "summaryReport"
+      ],
+      "additionalProperties": false
+    },
+    "accounting": {
+      "type": "object",
+      "properties": {
+        "accountingType": {
+          "type": "string"
+        },
+        "economyReportAccounting": {
+          "$ref": "#/$defs/economyReport"
+        },
+        "idAccounting": {
+          "$ref": "#/$defs/id"
+        },
+        "orgClient": {
+          "$ref": "#/$defs/organization"
+        },
+        "orgProvider": {
+          "$ref": "#/$defs/organization"
+        },
+        "tours": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tour"
+          }
+        }
+      },
+      "required": [
+        "economyReportAccounting",
+        "idAccounting",
+        "orgClient",
+        "orgProvider"
+      ],
+      "additionalProperties": false
+    },
+    "organization": {
+      "type": "object",
+      "properties": {
+        "orgName": {
+          "type": "string"
+        },
+        "orgCity": {
+          "type": "string"
+        },
+        "addressOrg": {
+          "$ref": "#/$defs/address"
+        },
+        "contactInfo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contactInfo"
+          }
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "orgPayment": {
+          "$ref": "#/$defs/orgPayment"
+        }
+      },
+      "required": [
+        "orgName",
+        "ids"
+      ],
+      "additionalProperties": false
+    },
+    "orgPayment": {
+      "type": "object",
+      "properties": {
+        "clearingNo": {
+          "type": "string"
+        },
+        "nameOfBank": {
+          "type": "string"
+        },
+        "idPayment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tour": {
+      "type": "object",
+      "description": "Summary of a single mission to be accounted for (XSD accounting/tour, Tour-suffixes dropped)",
+      "properties": {
+        "referencesTo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/referenceToMsg"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/statusTour"
+        },
+        "subOrders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/suborderTour"
+          }
+        },
+        "calculations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/calculationFare"
+          },
+          "description": "Base for summary economics report"
+        },
+        "summaryReport": {
+          "$ref": "#/$defs/summaryReport"
+        },
+        "economyReports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/economyReport"
+          }
+        },
+        "resource": {
+          "$ref": "#/$defs/resource"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tourEvent"
+          },
+          "description": "Events not connected to a specific content (suborder)"
+        }
+      },
+      "required": [
+        "referencesTo",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "statusTour": {
+      "type": "object",
+      "properties": {
+        "idActivity": {
+          "$ref": "#/$defs/id",
+          "description": "Indicates request for payment, accept payment, review payment etc"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/errorType"
+          }
+        },
+        "manualDescriptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manualDescription"
+          }
+        }
+      },
+      "required": [
+        "idActivity"
+      ],
+      "additionalProperties": false
+    },
+    "errorType": {
+      "type": "object",
+      "properties": {
+        "idError": {
+          "$ref": "#/$defs/id"
+        },
+        "manualDescription": {
+          "$ref": "#/$defs/manualDescription"
+        }
+      },
+      "additionalProperties": false
+    },
+    "suborderTour": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "idSuborderClient": {
+          "$ref": "#/$defs/id"
+        },
+        "idSuborderProvider": {
+          "$ref": "#/$defs/id"
+        },
+        "summaryReport": {
+          "$ref": "#/$defs/summaryReport"
+        },
+        "economyReport": {
+          "$ref": "#/$defs/economyReport"
+        }
+      },
+      "additionalProperties": false
+    },
+    "calculationFare": {
+      "type": "object",
+      "description": "Fare calculation: either a fixed price or a taximeter amount",
+      "properties": {
+        "calculationType": {
+          "$ref": "#/$defs/id",
+          "description": "Identity of the used tariff"
+        },
+        "fixedPriceAmount": {
+          "type": "number"
+        },
+        "taximeterAmount": {
+          "type": "object",
+          "properties": {
+            "startPrice": {
+              "type": "number"
+            },
+            "distanceTotalPrice": {
+              "type": "object",
+              "properties": {
+                "distanceCount": {
+                  "type": "number"
+                },
+                "distanceUnitPrice": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "distanceCount",
+                "distanceUnitPrice"
+              ],
+              "additionalProperties": false
+            },
+            "durationTotalPrice": {
+              "type": "object",
+              "properties": {
+                "durationCount": {
+                  "type": "number"
+                },
+                "durationUnitPrice": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "durationCount",
+                "durationUnitPrice"
+              ],
+              "additionalProperties": false
+            },
+            "taximeterTotalPrice": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "startPrice",
+            "distanceTotalPrice",
+            "durationTotalPrice",
+            "taximeterTotalPrice"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "fixedPriceAmount"
+          ]
+        },
+        {
+          "required": [
+            "taximeterAmount"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "tourEvent": {
+      "type": "object",
+      "description": "Accounting tour event not connected to a specific content (suborder)",
+      "properties": {
+        "eventVehicle": {
+          "type": "string",
+          "enum": [
+            "dispatchConfirmationSent",
+            "start",
+            "stop",
+            "acceptOrder"
+          ],
+          "description": "XSD attribute eventVehicle (numeric codes dropped, values camelCased)"
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "geographicLocation": {
+          "$ref": "#/$defs/geographicLocation"
+        }
+      },
+      "required": [
+        "eventVehicle"
+      ],
+      "additionalProperties": false
+    },
+    "price": {
+      "type": "object",
+      "description": "Price elements (used in infoResponse 1601 and restrictions)",
+      "properties": {
+        "taxiMeter": {
+          "$ref": "#/$defs/taxiMeter"
+        },
+        "priceCalculation": {
+          "$ref": "#/$defs/priceCalculation"
+        },
+        "idCurrency": {
+          "$ref": "#/$defs/id",
+          "description": "Source (src) shall refer to ISO 4217"
+        },
+        "priceResponsible": {
+          "type": "string",
+          "enum": [
+            "client",
+            "provider"
+          ],
+          "description": "Indicates if client or provider sets the price"
+        },
+        "fixedPrice": {
+          "type": "boolean"
+        },
+        "vatIncluded": {
+          "type": "boolean"
+        },
+        "vatPercent": {
+          "type": "number"
+        },
+        "priceValue": {
+          "type": "number",
+          "description": "Price as set by priceResponsible (XSD attribute 'price'). Includes VAT if vatIncluded is true."
+        },
+        "vat": {
+          "type": "number",
+          "description": "Amount of VAT"
+        },
+        "paymentType": {
+          "type": "string",
+          "enum": [
+            "cash",
+            "card",
+            "account",
+            "ticket",
+            "document",
+            "socialServiceFee",
+            "prepaidSocialFee",
+            "claim",
+            "noShow",
+            "providerCompensation"
+          ]
+        }
+      },
+      "required": [
+        "priceResponsible",
+        "fixedPrice",
+        "vatIncluded"
+      ],
+      "additionalProperties": false
+    },
+    "taxiMeter": {
+      "type": "object",
+      "description": "The tariff that shall be used or is used in the taximeter",
+      "properties": {
+        "idTaxa": {
+          "$ref": "#/$defs/id",
+          "description": "Source (src) shall refer to the used tariff of the provider"
+        },
+        "activate": {
+          "type": "boolean",
+          "description": "True = taximeter shall be activated in vehicle"
+        }
+      },
+      "required": [
+        "idTaxa",
+        "activate"
+      ],
+      "additionalProperties": false
+    },
+    "priceCalculation": {
+      "type": "object",
+      "description": "Potential description of how the fare is constructed",
+      "properties": {
+        "idCurrency": {
+          "$ref": "#/$defs/id",
+          "description": "Source (src) shall refer to ISO 4217"
+        },
+        "vatIncluded": {
+          "type": "boolean"
+        },
+        "vatPercent": {
+          "type": "number"
+        },
+        "startFee": {
+          "type": "number"
+        },
+        "kmFee": {
+          "type": "number"
+        },
+        "minuteFee": {
+          "type": "number"
+        },
+        "formula": {
+          "type": "string",
+          "enum": [
+            "breakpoint",
+            "sumtariff"
+          ]
+        },
+        "kmFeeDistance": {
+          "type": "number"
+        },
+        "minuteFeeTime": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "idCurrency",
+        "vatIncluded",
+        "startFee",
+        "kmFee",
+        "minuteFee",
+        "formula"
+      ],
+      "additionalProperties": false
+    },
+    "orderLink": {
+      "type": "object",
+      "description": "Multiple client orders combined into a shared provider order (msg 2040). See 'How to use SUTI' 4.1.1.5.",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "description": "Ids for the combined order"
+        },
+        "subOrderLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subOrder"
+          },
+          "minItems": 1,
+          "description": "Ids for all included suborders"
+        }
+      },
+      "required": [
+        "ids",
+        "subOrderLinks"
+      ],
+      "additionalProperties": false
+    },
+    "authorizationAccept": {
+      "type": "object",
+      "description": "Answer to msg 2900 where the order is created in the provider system and the client can accept it (msg 2901). See 'How to use SUTI' 4.3 SUTI flagstops.",
+      "properties": {
+        "idAuthorization": {
+          "$ref": "#/$defs/id"
+        },
+        "process": {
+          "$ref": "#/$defs/nodeProcess"
+        },
+        "restrictions": {
+          "$ref": "#/$defs/restrictionsType"
+        },
+        "contents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/content"
+          }
+        }
+      },
+      "required": [
+        "idAuthorization",
+        "process",
+        "restrictions",
+        "contents"
+      ],
+      "additionalProperties": false
+    },
+    "restrictionsType": {
+      "type": "object",
+      "description": "Monetary or geographical restrictions for an authorization",
+      "properties": {
+        "priceRestriction": {
+          "$ref": "#/$defs/price"
+        },
+        "addressRestrictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/address"
+          }
+        },
+        "distance": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "priceRestriction"
+      ],
+      "additionalProperties": false
+    },
+    "infoRequest": {
+      "type": "object",
+      "description": "Request for information (15xx). Repeatable request groups per XSD infoRequest.",
+      "properties": {
+        "requests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/infoRequestItem"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "requests"
+      ],
+      "additionalProperties": false
+    },
+    "infoRequestItem": {
+      "type": "object",
+      "description": "A single info request: exactly one request item, optionally scoped by calendar and product",
+      "properties": {
+        "requestContent": {
+          "$ref": "#/$defs/id",
+          "description": "Personal id or corresponding parcel id"
+        },
+        "requestVehicle": {
+          "$ref": "#/$defs/vehicleResource"
+        },
+        "requestPrice": {
+          "$ref": "#/$defs/order",
+          "description": "Order skeleton describing the transport to price"
+        },
+        "requestCustomer": {
+          "$ref": "#/$defs/id",
+          "description": "Customer id for a specific customer, or 0 for all customers"
+        },
+        "requestOrg": {
+          "$ref": "#/$defs/organization"
+        },
+        "requestCalendar": {
+          "$ref": "#/$defs/calendar"
+        },
+        "requestProduct": {
+          "$ref": "#/$defs/product"
+        }
+      },
+      "additionalProperties": false
+    },
+    "infoResponse": {
+      "type": "object",
+      "description": "Response to an infoRequest (16xx)",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "description": "XSD responseList"
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/price"
+          },
+          "description": "XSD responsePrice"
+        },
+        "organizations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/organization"
+          },
+          "description": "XSD responseOrg"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resourceAllocation": {
+      "type": "object",
+      "description": "Request for allocation of a resource (msg 1920). See 'How to use SUTI' 4.1.2.4 Resource allocation.",
+      "properties": {
+        "resourceOrderId": {
+          "$ref": "#/$defs/id",
+          "description": "Order number or other identifier of the task to which a resource is requested"
+        },
+        "resourceCapacity": {
+          "$ref": "#/$defs/resource",
+          "description": "Capacity of the requested resource"
+        },
+        "resourceStartTime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time"
+          },
+          "description": "Start time for the requested resource"
+        },
+        "resourceEndTime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time"
+          },
+          "description": "End time for the requested resource"
+        },
+        "resourceAddress": {
+          "$ref": "#/$defs/address",
+          "description": "Address where the requested resource should be at resourceStartTime"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ratingList": {
+      "type": "object",
+      "properties": {
+        "ratings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rating"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "rating": {
+      "type": "object",
+      "properties": {
+        "idRating": {
+          "$ref": "#/$defs/id"
+        },
+        "ratingValue": {
+          "type": "number"
+        },
+        "ratingComment": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "idMsgRef": {
+      "type": "object",
+      "description": "Reference to a specific message with message metadata",
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "idOrder": {
+          "type": "string"
+        },
+        "idMsg": {
+          "type": "string"
+        },
+        "msgType": {
+          "type": "string"
+        },
+        "unique": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "src",
+        "idMsg",
+        "msgType"
+      ],
+      "additionalProperties": false
+    },
+    "idOrderForwardRef": {
+      "type": "object",
+      "description": "References used when an order is forwarded",
+      "properties": {
+        "idOrderForwarderClient": {
+          "$ref": "#/$defs/id"
+        },
+        "orgClientForwarder": {
+          "$ref": "#/$defs/org"
+        },
+        "idOrderForwardProvider": {
+          "$ref": "#/$defs/id"
+        },
+        "orgForwardProvider": {
+          "$ref": "#/$defs/org"
+        }
+      },
+      "additionalProperties": false
+    },
+    "associatedReservation": {
+      "type": "object",
+      "properties": {
+        "addressReservation": {
+          "$ref": "#/$defs/address"
+        },
+        "timesReservation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time"
+          }
+        },
+        "orgReservation": {
+          "$ref": "#/$defs/org"
+        },
+        "idReservation": {
+          "$ref": "#/$defs/id"
+        },
+        "contactInfosReservation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contactInfo"
+          }
+        }
+      },
+      "required": [
+        "addressReservation",
+        "timesReservation",
+        "contactInfosReservation"
+      ],
+      "additionalProperties": false
+    },
+    "connection": {
+      "type": "object",
+      "properties": {
+        "associatedReservation": {
+          "$ref": "#/$defs/associatedReservation"
+        },
+        "connectionType": {
+          "type": "string",
+          "enum": [
+            "flight",
+            "train",
+            "boat",
+            "meeting"
+          ]
+        },
+        "connectionName": {
+          "type": "string"
+        },
+        "connectionArrDep": {
+          "type": "string",
+          "enum": [
+            "A",
+            "D"
+          ]
+        }
+      },
+      "required": [
+        "connectionType",
+        "connectionArrDep"
+      ],
+      "additionalProperties": false
+    },
+    "luggage": {
+      "type": "object",
+      "properties": {
+        "luggageType": {
+          "type": "string",
+          "enum": [
+            "checked",
+            "cabin",
+            "special"
+          ]
+        },
+        "pcs": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seat": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "forward",
+            "backward"
+          ]
+        },
+        "legSpace": {
+          "type": "string",
+          "enum": [
+            "comfort",
+            "normal",
+            "poor"
+          ]
+        },
+        "access": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "attribute": {
+      "type": "object",
+      "properties": {
+        "idAttribute": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "idAttribute"
+      ],
+      "additionalProperties": false
+    },
+    "attributesType": {
+      "type": "object",
+      "properties": {
+        "attribute": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        }
+      },
+      "required": [
+        "attribute"
+      ],
+      "additionalProperties": false
+    },
+    "vehicleDescription": {
+      "type": "object",
+      "properties": {
+        "manufacturedYear": {
+          "type": "integer"
+        },
+        "manufacturerBrand": {
+          "type": "string"
+        },
+        "carrierBrand": {
+          "type": "string"
+        },
+        "otherSign": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "environmentalInformationFuelConsumption": {
+      "type": "object",
+      "properties": {
+        "fuelType": {
+          "type": "string",
+          "enum": [
+            "Gasoline",
+            "Diesel",
+            "Ethanol",
+            "Electric",
+            "Gas",
+            "Hydrogen"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "Liter",
+            "Kwh",
+            "Kg"
+          ]
+        },
+        "consumption": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "environmentalInformationFuelConsumptions": {
+      "type": "object",
+      "properties": {
+        "fuelConsumption": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/environmentalInformationFuelConsumption"
+          }
+        }
+      },
+      "required": [
+        "fuelConsumption"
+      ],
+      "additionalProperties": false
+    },
+    "environmentalInformation": {
+      "type": "object",
+      "properties": {
+        "fuelConsumptions": {
+          "$ref": "#/$defs/environmentalInformationFuelConsumptions"
+        },
+        "emptydrivingFactor": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "fuelConsumptions"
+      ],
+      "additionalProperties": false
+    },
+    "ratingIdType": {
+      "type": "object",
+      "properties": {
+        "ratingId": {
+          "$ref": "#/$defs/id"
+        },
+        "ratingComment": {
+          "$ref": "#/$defs/manualDescription"
+        },
+        "ratingValue": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "ratingId"
+      ],
+      "additionalProperties": false
+    },
+    "ratingType": {
+      "type": "object",
+      "properties": {
+        "rating": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ratingIdType"
+          }
+        },
+        "ratingTimeFrom": {
+          "$ref": "#/$defs/time"
+        },
+        "ratingTimeTo": {
+          "$ref": "#/$defs/time"
+        },
+        "manualRatingCommon": {
+          "$ref": "#/$defs/manualDescription"
+        },
+        "valueCnt": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rating"
+      ],
+      "additionalProperties": false
+    },
+    "date": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

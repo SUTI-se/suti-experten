@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "suti-experten",
+  "version": "2026.3.0",
+  "description": "Rådgivare för implementation av SUTI-standarden för anropsstyrd trafik. Svarar utifrån den senaste versionen och kan på begäran svara utifrån en äldre.",
+  "homepage": "https://suti.se",
+  "repository": "https://github.com/SUTI-se/suti-experten",
+  "keywords": [
+    "SUTI",
+    "anropsstyrd trafik",
+    "demand responsive transport",
+    "DRT"
+  ],
+  "extensions": {
+    "com.openai.interface": {
+      "displayName": "SUTI-experten",
+      "developerName": "SUTI",
+      "shortDescription": "Stöd för SUTI-standarden",
+      "longDescription": "En experimentell rådgivare som stöd vid implementation av SUTI-standarden (Standardized Utilization of Transport Information) för informationsutbyte i anropsstyrd trafik. Svarar utifrån standardens egna dokument, XML-schemat, JSON Schema och uppräkningsvärdena. Förvald version är den senaste; säg till om svaren ska utgå från en äldre version. Se suti.se för mer information.",
+      "defaultPrompt": [
+        "Jag vill få en snabb introduktion till SUTI-standarden.",
+        "Jag ska utveckla en SUTI-länk, hur börjar jag?",
+        "Hjälp mig att skapa en Self Declaration."
+      ]
+    }
+  }
+}
